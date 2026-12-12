@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "ghost_segments",
+  "name": "Ghost Segments",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "1.0.0",
+  "description": "An LCD panel with every segment faintly lit behind the live ones, the way a real one looks in daylight.",
+  "license": "MIT",
+  "previewStyle": "DIGITAL",
+  "background": {
+    "type": "solid",
+    "color": "#E9E9E5"
+  },
+  "elements": [
+    {
+      "type": "TEXT",
+      "id": "ghost_digits",
+      "x": 0.5,
+      "y": 0.5,
+      "color": "#0A0A0A",
+      "fontSizeSp": 96,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "text": "88:88",
+      "opacity": 0.13,
+      "align": "CENTER"
+    },
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.5,
+      "color": "#0A0A0A",
+      "fontSizeSp": 96,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "showAmPm": false,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "TEXT",
+      "id": "ghost_meridiem",
+      "x": 0.435,
+      "y": 0.155,
+      "color": "#0A0A0A",
+      "fontSizeSp": 15,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "text": "AM",
+      "letterSpacing": 1.5,
+      "opacity": 0.13,
+      "align": "CENTER"
+    },
+    {
+      "type": "TIME",
+      "id": "meridiem",
+      "x": 0.435,
+      "y": 0.155,
+      "color": "#0A0A0A",
+      "fontSizeSp": 15,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "format12h": "a",
+      "format24h": "a",
+      "showSeconds": false,
+      "letterSpacing": 1.5,
+      "opacity": 0.85,
+      "align": "CENTER"
+    },
+    {
+      "type": "BATTERY",
+      "id": "battery",
+      "x": 0.565,
+      "y": 0.152,
+      "color": "#0A0A0A",
+      "fontSizeSp": 14,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "showPercentage": true,
+      "showIcon": true,
+      "opacity": 0.85,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_strip",
+      "x": 0.5,
+      "y": 0.845,
+      "color": "#0A0A0A",
+      "fontSizeSp": 13,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "EEE dd.MM",
+      "opacity": 0.45,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Retro",
+    "theme": "Light",
+    "builtIn": "true",
+    "tags": "lcd, segments, retro, daylight"
+  }
+}

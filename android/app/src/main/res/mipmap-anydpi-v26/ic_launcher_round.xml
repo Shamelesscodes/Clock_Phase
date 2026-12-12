@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The adaptive icon, used from Android 8 onward.
+
+  The launcher masks these two layers into whatever shape the device uses —
+  circle, squircle, teardrop — and may animate them apart. Without this file
+  Android falls back to the legacy PNG and pads it into a white circle, which
+  puts a bright ring around a deliberately dark icon.
+
+  The foreground art is drawn inside the middle 66% of its canvas, because the
+  outer third is what the mask is free to crop.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

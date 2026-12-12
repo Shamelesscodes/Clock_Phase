@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "large_typography",
+  "name": "Typography Mono",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "The time as the whole composition. Nothing else competes with it.",
+  "license": "MIT",
+  "previewStyle": "MINIMAL_TYPO",
+  "background": {
+    "type": "solid",
+    "color": "#000000"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.46,
+      "color": "#FFFFFF",
+      "fontSizeSp": 104,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "TEXT",
+      "id": "label",
+      "x": 0.5,
+      "y": 0.70,
+      "color": "#5A5A5A",
+      "fontSizeSp": 11,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "MEDIUM",
+      "text": "OPENCLOCK",
+      "letterSpacing": 6.0,
+      "opacity": 1.0,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Typography",
+    "theme": "OLED",
+    "builtIn": "true",
+    "tags": "oled, bold, minimal"
+  }
+}

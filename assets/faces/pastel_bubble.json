@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "pastel_bubble",
+  "name": "Pastel Bubble",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "Cotton-candy digits, each its own color, floating in a soft halo.",
+  "license": "MIT",
+  "previewStyle": "PASTEL_BUBBLE",
+  "background": {
+    "type": "radial_glow",
+    "canvasColor": "#0A0710",
+    "surfaceColor": "#160E1E",
+    "accentGlow": "#E4A8FF"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.44,
+      "color": "#FFD7EE",
+      "fontSizeSp": 74,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "MEDIUM",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "glowRadius": 40.0,
+      "digitColors": ["#FFB3D9", "#B3E5FF", "#FFE0B3", "#C7B3FF"],
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_sub",
+      "x": 0.5,
+      "y": 0.665,
+      "color": "#C9B6D8",
+      "fontSizeSp": 16,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "EEEE, MMMM d",
+      "opacity": 0.95,
+      "align": "CENTER"
+    },
+    {
+      "type": "TEXT",
+      "id": "tagline",
+      "x": 0.5,
+      "y": 0.78,
+      "color": "#8E7B9E",
+      "fontSizeSp": 10,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "BOLD",
+      "text": "SWEET DREAMS",
+      "letterSpacing": 3.5,
+      "opacity": 0.85,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Playful",
+    "theme": "Dark",
+    "builtIn": "true",
+    "tags": "pastel, colorful, soft"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal_analog",
+  "name": "Minimal Analog",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "A quiet dial with a warm second hand and a thin outer ring.",
+  "license": "MIT",
+  "previewStyle": "ANALOG",
+  "background": {
+    "type": "radial_glow",
+    "canvasColor": "#07080B",
+    "surfaceColor": "#101319",
+    "accentGlow": "#7FA8FF"
+  },
+  "elements": [
+    {
+      "type": "SHAPE",
+      "id": "outer_ring",
+      "x": 0.5,
+      "y": 0.46,
+      "color": "#7FA8FF",
+      "shapeType": "RING",
+      "strokeWidthDp": 1.0,
+      "radiusRatio": 0.345,
+      "opacity": 0.22,
+      "align": "CENTER"
+    },
+    {
+      "type": "ANALOG_HANDS",
+      "id": "dial",
+      "x": 0.5,
+      "y": 0.46,
+      "color": "#7FA8FF",
+      "hourHandColor": "#F2F4F8",
+      "minuteHandColor": "#C6D4EE",
+      "secondHandColor": "#FF8A5B",
+      "showSeconds": true,
+      "showTicks": true,
+      "strokeWidthDp": 4.0,
+      "radiusRatio": 0.30,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_sub",
+      "x": 0.5,
+      "y": 0.855,
+      "color": "#8B93A6",
+      "fontSizeSp": 14,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "EEE, MMM d",
+      "opacity": 1.0,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Analog",
+    "theme": "Dark",
+    "builtIn": "true",
+    "tags": "analog, classic, quiet"
+  }
+}

@@ -1,0 +1,111 @@
+name: openclock
+description: "Ambient clock experience, visual clockface designer, and OLED-first nightstand display."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Date/time pattern formatting compatible with the schema v1 strings
+  # ("HH:mm:ss", "EEEE, MMMM d") carried over from the original app.
+  intl: ^0.20.2
+
+  # State management. Chosen over setState-threading because the ambient
+  # screen, editor, and library all read the same face list and settings.
+  flutter_riverpod: ^2.6.1
+
+  # Local persistence. sqflite over drift: no build_runner, no codegen step,
+  # and the schema is a single table of serialized designs.
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  shared_preferences: ^2.3.5
+
+  # .clock package (ZIP) read/write.
+  archive: ^3.6.1
+  file_picker: ^8.1.7
+  share_plus: ^10.1.4
+
+  # Ambient-mode platform services.
+  battery_plus: ^6.2.1
+  wakelock_plus: ^1.2.10
+  screen_brightness: ^2.1.2
+
+  # The editable text form of a face. YAML over JSON because a face is a
+  # hand-authored document — no braces to balance and comments are legal — and
+  # because JSON is a subset of YAML 1.2, so this one parser also accepts a
+  # `design.json` pasted in unchanged. Syntax highlighting is not a dependency:
+  # see lib/features/editor/yaml_highlighter.dart.
+  yaml: ^3.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/faces/
+
+  fonts:
+    # Clock digits. A mono face keeps digit width constant so the time does
+    # not shuffle horizontally as numbers change — which matters a lot on a
+    # display you stare at from across a room.
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/JetBrainsMono-Light.ttf
+          weight: 300
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700
+
+    # UI and sans-serif face elements. A single variable file covers every
+    # weight, so the whole app's sans typography costs 62 KB — and weights are
+    # selected through the `wght` axis rather than by shipping five files.
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Variable.ttf
+
+    # Rounded display face. The one that makes fat pastel digits read as
+    # bubbles rather than as a bold sans.
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Variable.ttf
+
+    # Softer rounded sans, for numerals that want weight without the bounce.
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Variable.ttf
+
+    # Geometric sans.
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Variable.ttf
+
+    # Sturdy sans with softened corners: the Flip Deck's figures. Variable,
+    # weights 300-900. Licence: assets/fonts/Rubik-OFL.txt.
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-Variable.ttf
+
+    # Tall condensed caps. Single weight by design.
+    - family: BebasNeue
+      fonts:
+        - asset: assets/fonts/BebasNeue-Regular.ttf
+
+    # Editorial accent used for face titles and empty states.
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+          weight: 400

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "battery_focus",
+  "name": "Battery Focus",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "Charge state front and centre — built for an overnight charge.",
+  "license": "MIT",
+  "previewStyle": "BATTERY_FOCUS",
+  "background": {
+    "type": "radial_glow",
+    "canvasColor": "#040806",
+    "surfaceColor": "#0A1512",
+    "accentGlow": "#5BE58A"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.275,
+      "color": "#E8FFF1",
+      "fontSizeSp": 52,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "LIGHT",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "SHAPE",
+      "id": "charge_ring",
+      "x": 0.5,
+      "y": 0.605,
+      "color": "#5BE58A",
+      "shapeType": "RING",
+      "strokeWidthDp": 1.5,
+      "radiusRatio": 0.235,
+      "opacity": 0.28,
+      "align": "CENTER"
+    },
+    {
+      "type": "BATTERY",
+      "id": "battery_hero",
+      "x": 0.5,
+      "y": 0.605,
+      "color": "#5BE58A",
+      "fontSizeSp": 28,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "BOLD",
+      "showPercentage": true,
+      "showIcon": true,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_sub",
+      "x": 0.5,
+      "y": 0.875,
+      "color": "#6F8A7C",
+      "fontSizeSp": 14,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "EEEE, MMMM d",
+      "opacity": 1.0,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Utility",
+    "theme": "Dark",
+    "builtIn": "true",
+    "tags": "battery, charging, utility"
+  }
+}

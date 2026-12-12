@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "bubble_pop",
+  "name": "Bubble Pop",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "1.0.0",
+  "description": "Fat rounded digits, one candy colour each, floating in their own halo on true black.",
+  "license": "MIT",
+  "previewStyle": "PASTEL_BUBBLE",
+  "background": {
+    "type": "solid",
+    "color": "#000000"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.5,
+      "color": "#FFD3E2",
+      "fontSizeSp": 118,
+      "fontFamily": "ROUNDED",
+      "fontWeight": "BLACK",
+      "formatMode": "HOUR_24",
+      "showSeconds": false,
+      "showAmPm": false,
+      "glowRadius": 34.0,
+      "digitColors": ["#FFD3E2", "#F7A8C4", "#FFF4A8", "#CFC0F5"],
+      "opacity": 1.0,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Playful",
+    "theme": "OLED",
+    "builtIn": "true",
+    "tags": "pastel, bubble, rounded, oled"
+  }
+}

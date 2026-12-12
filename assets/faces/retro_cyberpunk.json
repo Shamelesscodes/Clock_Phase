@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "retro_cyberpunk",
+  "name": "Cyberpunk Neon",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "Magenta bloom over a cyan grid line. Loud, on purpose.",
+  "license": "MIT",
+  "previewStyle": "NEON_ANALOG",
+  "background": {
+    "type": "gradient_linear",
+    "colors": ["#08010F", "#12002B", "#050010"]
+  },
+  "elements": [
+    {
+      "type": "TEXT",
+      "id": "header",
+      "x": 0.5,
+      "y": 0.235,
+      "color": "#00E5FF",
+      "fontSizeSp": 10,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "text": "// SYSTEM ONLINE",
+      "letterSpacing": 4.0,
+      "glowRadius": 10.0,
+      "opacity": 0.85,
+      "align": "CENTER"
+    },
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.44,
+      "color": "#FF2E97",
+      "fontSizeSp": 82,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "glowRadius": 26.0,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "SHAPE",
+      "id": "scanline",
+      "x": 0.5,
+      "y": 0.605,
+      "color": "#00E5FF",
+      "shapeType": "LINE",
+      "strokeWidthDp": 2.0,
+      "widthRatio": 0.52,
+      "opacity": 0.7,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_sub",
+      "x": 0.5,
+      "y": 0.70,
+      "color": "#00E5FF",
+      "fontSizeSp": 15,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "yyyy.MM.dd",
+      "opacity": 0.9,
+      "align": "CENTER"
+    },
+    {
+      "type": "BATTERY",
+      "id": "battery",
+      "x": 0.5,
+      "y": 0.82,
+      "color": "#FFE44E",
+      "fontSizeSp": 12,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "BOLD",
+      "showPercentage": true,
+      "showIcon": true,
+      "opacity": 0.85,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Bold",
+    "theme": "Neon",
+    "builtIn": "true",
+    "tags": "neon, cyberpunk, glow"
+  }
+}

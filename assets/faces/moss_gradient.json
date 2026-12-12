@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "moss_gradient",
+  "name": "Moss",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "1.0.0",
+  "description": "Heavy rounded numerals fading green to lime across a muted olive field.",
+  "license": "MIT",
+  "previewStyle": "MINIMAL_TYPO",
+  "background": {
+    "type": "solid",
+    "color": "#39412E"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.5,
+      "color": "#5B9128",
+      "fontSizeSp": 122,
+      "fontFamily": "SOFT",
+      "fontWeight": "BLACK",
+      "formatMode": "HOUR_24",
+      "showSeconds": false,
+      "showAmPm": false,
+      "gradientColors": ["#4F8F1F", "#6D9A24", "#93A32B"],
+      "gradientAngle": 0.0,
+      "opacity": 1.0,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Bold",
+    "theme": "Muted",
+    "builtIn": "true",
+    "tags": "green, gradient, bold, rounded"
+  }
+}

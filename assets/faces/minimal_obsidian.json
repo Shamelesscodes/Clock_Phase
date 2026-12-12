@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal_obsidian",
+  "name": "Obsidian",
+  "author": { "name": "OpenClock Core", "id": "core-01" },
+  "version": "2.0.0",
+  "description": "Near-black canvas, one teal bloom, and a hairline rule under the time.",
+  "license": "MIT",
+  "previewStyle": "DIGITAL",
+  "background": {
+    "type": "radial_glow",
+    "canvasColor": "#05070A",
+    "surfaceColor": "#0C1016",
+    "accentGlow": "#4EECD5"
+  },
+  "elements": [
+    {
+      "type": "TIME",
+      "id": "time_main",
+      "x": 0.5,
+      "y": 0.42,
+      "color": "#EAFBF7",
+      "fontSizeSp": 78,
+      "fontFamily": "MONOSPACE",
+      "fontWeight": "LIGHT",
+      "format12h": "hh:mm",
+      "format24h": "HH:mm",
+      "showSeconds": false,
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "SHAPE",
+      "id": "rule",
+      "x": 0.5,
+      "y": 0.585,
+      "color": "#4EECD5",
+      "shapeType": "LINE",
+      "strokeWidthDp": 1.0,
+      "widthRatio": 0.26,
+      "opacity": 0.45,
+      "align": "CENTER"
+    },
+    {
+      "type": "DATE",
+      "id": "date_sub",
+      "x": 0.5,
+      "y": 0.68,
+      "color": "#8E99AC",
+      "fontSizeSp": 17,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "MEDIUM",
+      "dateFormat": "EEEE, MMMM d",
+      "opacity": 1.0,
+      "align": "CENTER"
+    },
+    {
+      "type": "BATTERY",
+      "id": "battery",
+      "x": 0.5,
+      "y": 0.82,
+      "color": "#4EECD5",
+      "fontSizeSp": 13,
+      "fontFamily": "SANS_SERIF",
+      "fontWeight": "MEDIUM",
+      "showPercentage": true,
+      "showIcon": true,
+      "opacity": 0.75,
+      "align": "CENTER"
+    }
+  ],
+  "metadata": {
+    "category": "Minimal",
+    "theme": "Dark",
+    "builtIn": "true",
+    "tags": "minimal, oled, teal"
+  }
+}

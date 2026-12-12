@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Column Face</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  /* Committed single-theme: this is an instrument face, not a document.
+     Every colour is painted explicitly so it holds on any host ground. */
+  :root{
+    color-scheme: dark;
+    --void:   #000000;
+    --stripe: #1E211F;          /* near-black, biased a hair toward the signal */
+    --signal: #00E27C;
+    --dim:    rgba(0,226,124,.36);
+    --dimmer: rgba(0,226,124,.14);
+    --fall:   cubic-bezier(.25,.6,.3,1);   /* the drop: momentum, then weight */
+    --settle: cubic-bezier(.4,0,.25,1);    /* the landing recoil */
+  }
+
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background: var(--void);
+    color: var(--signal);
+    overflow:hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .face{
+    position:relative;
+    height:100vh;
+    height:100dvh;
+    background: var(--void);
+  }
+
+  /* --- the stripe field ------------------------------------------------ */
+  .cols{
+    position:absolute; inset:0;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    cursor:pointer;
+    user-select:none; -webkit-user-select:none;
+    /* Fallback only. layout() below measures the real glyph and overrides
+       this so the overrun is exact on any viewport. */
+    font-size: min(122vh, 58vw);
+  }
+  .col{
+    position:relative;
+    overflow:hidden;
+  }
+  .col:nth-child(odd) { background: var(--void); }
+  .col:nth-child(even){ background: var(--stripe); }
+
+  .glyph{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+    font-weight:700;
+    /* wdth 100, not condensed. Condensed figures fit inside the column and
+       never reach a seam; at normal width a height-driven size makes the
+       round digits wider than the column, so they cut. */
+    font-variation-settings:'wdth' 100,'wght' 700;
+    font-variant-numeric: tabular-nums;
+    line-height:1;
+    /* set by layout(): drops the figure's ink centre onto the column centre */
+    padding-top: var(--pad-top, 0px);
+    padding-bottom: var(--pad-bottom, 0px);
+    box-sizing: border-box;
+    color: var(--signal);
+    will-change: transform;
+  }
+
+  /* The new digit falls in from above; the old one keeps falling out the
+     bottom. Both travel exactly one column-height (the .glyph box is
+     inset:0, so 100% is the column, not the em) and share one timing
+     curve, so the pair reads as a single strip dropping one notch.
+     They overshoot 2.6% and recoil, which is what sells the landing. */
+  .glyph.in { animation: fall-in  .64s both; }
+  .glyph.out{ animation: fall-out .64s both; }
+
+  @keyframes fall-in{
+    0%  { transform: translateY(-100%); animation-timing-function: var(--fall); }
+    70% { transform: translateY(2.6%);  animation-timing-function: var(--settle); }
+    100%{ transform: translateY(0); }
+  }
+  @keyframes fall-out{
+    0%  { transform: translateY(0);      animation-timing-function: var(--fall); }
+    70% { transform: translateY(102.6%); animation-timing-function: var(--settle); }
+    100%{ transform: translateY(100%); }
+  }
+
+  /* --- instrument layer ------------------------------------------------ */
+  .rail{
+    position:absolute; left:0; right:0; bottom:0;
+    height:2px;
+    background: var(--dimmer);
+    z-index:3;
+  }
+  .rail i{
+    display:block; height:100%;
+    background: var(--signal);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  .meta{
+    position:absolute; left:0; right:0; bottom:0;
+    z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+    padding: 0 clamp(14px, 2.2vw, 30px) clamp(14px, 2.4vh, 26px);
+    font-family:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(10px, 1.05vw, 12px);
+    font-weight:500;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color: var(--dim);
+    pointer-events:none;
+  }
+  .set{ display:flex; align-items:center; gap: clamp(10px,1.4vw,18px); }
+  .secs{ font-variant-numeric: tabular-nums; }
+  .suffix:empty{ display:none; }
+
+  .meta button{
+    pointer-events:auto;
+    font:inherit; letter-spacing:inherit; text-transform:inherit;
+    background:none; border:0; padding:2px 0;
+    color: var(--dim);
+    cursor:pointer;
+    transition: color .2s ease;
+  }
+  .meta button:hover{ color: var(--signal); }
+  .meta button:focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:4px;
+    color: var(--signal);
+  }
+  .full{ font-size:1.15em; letter-spacing:0; line-height:1; }
+
+  /* --- portrait: two stripes, two rows, digits stay huge --------------- */
+  @media (max-aspect-ratio: 4/5){
+    .cols{
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      font-size: min(62vh, 115vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .glyph.in, .glyph.out{ animation:none; }
+    .glyph.out{ display:none; }
+  }
+</style>
+
+<main class="face">
+  <div class="cols" id="cols" role="img" aria-label="Current time">
+    <div class="col"></div>
+    <div class="col"></div>
+    <div class="col"></div>
+    <div class="col"></div>
+  </div>
+
+  <footer class="meta">
+    <span id="date">&nbsp;</span>
+    <span class="set">
+      <span class="suffix" id="suffix"></span>
+      <span class="secs" id="secs">00</span>
+      <button id="fmt" title="Switch 24-hour / 12-hour (T)">24H</button>
+      <button id="full" class="full" title="Fullscreen (F)" aria-label="Fullscreen">&#10530;</button>
+    </span>
+  </footer>
+
+  <div class="rail"><i id="fill"></i></div>
+</main>
+
+<script>
+(function(){
+  var cols   = Array.prototype.slice.call(document.querySelectorAll('.col'));
+  var secsEl = document.getElementById('secs');
+  var dateEl = document.getElementById('date');
+  var sufEl  = document.getElementById('suffix');
+  var fillEl = document.getElementById('fill');
+  var fmtBtn = document.getElementById('fmt');
+  var fullBtn= document.getElementById('full');
+  var field  = document.getElementById('cols');
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shown = ['','','',''];
+  var lastSecs = '', lastDate = '', lastSuf = '';
+  var use24 = true;
+
+  /* ---- the cut -------------------------------------------------------
+     A round digit's ink is sized to OVERRUN the column, so it is sliced
+     flat at both seams; a 1 is narrow enough to stay clear, which is what
+     gives the row its rhythm. FILL is only a guard so the figures never
+     also clip top and bottom. Measured from the font that actually loaded
+     rather than assumed, so the Arial fallback cuts identically.        */
+  var FAMILY   = "'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif";
+  var OVERRUN  = 1.20;   // wide-digit ink width / column width
+  var FILL     = 0.90;   // max cap height / column height
+  var metrics  = null;
+
+  function readMetrics(){
+    try{
+      var ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = '700 100px ' + FAMILY;
+      var m = ctx.measureText('8');
+      var ink = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
+      var cap = m.actualBoundingBoxAscent;
+      if (!(ink > 0) || !(cap > 0)) return null;
+      return {
+        ink:  ink / 100,
+        cap:  cap / 100,
+        asc:  (m.fontBoundingBoxAscent  || 0) / 100,
+        desc: (m.fontBoundingBoxDescent || 0) / 100
+      };
+    } catch(e){ return null; }
+  }
+
+  function layout(){
+    if (!metrics) metrics = readMetrics();
+    if (!metrics) return;                     // leave the CSS fallback alone
+    var r = cols[0].getBoundingClientRect();
+    if (!r.width || !r.height) return;
+
+    var size = Math.min(
+      (OVERRUN * r.width)  / metrics.ink,
+      (FILL    * r.height) / metrics.cap
+    );
+    field.style.fontSize = size + 'px';
+
+    // line-height is 1, so the line box is exactly `size` tall. Find where
+    // the ink actually sits in it and shift it onto the column's centre.
+    var pad = 0;
+    if (metrics.asc && metrics.desc){
+      var a = metrics.asc * size, d = metrics.desc * size, c = metrics.cap * size;
+      var baseline = (size - (a + d)) / 2 + a;
+      pad = 2 * (size / 2 - (baseline - c / 2));
+    }
+    field.style.setProperty('--pad-top',    (pad > 0 ?  pad : 0) + 'px');
+    field.style.setProperty('--pad-bottom', (pad < 0 ? -pad : 0) + 'px');
+  }
+
+  function setDigit(i, ch){
+    if (shown[i] === ch) return;
+    var col = cols[i];
+    var old = col.querySelector('.glyph:not(.out)');
+    var next = document.createElement('span');
+    next.className = 'glyph in';
+    next.textContent = ch;
+    col.appendChild(next);
+    if (old){
+      if (reduced){
+        old.remove();
+      } else {
+        old.classList.remove('in');
+        old.classList.add('out');
+        old.addEventListener('animationend', function(){ old.remove(); }, {once:true});
+        setTimeout(function(){ if (old.parentNode) old.remove(); }, 1100);
+      }
+    }
+    shown[i] = ch;
+  }
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  function tick(){
+    var d = new Date();
+    var h = d.getHours();
+    var suf = '';
+    if (!use24){
+      suf = h < 12 ? 'AM' : 'PM';
+      h = h % 12 || 12;
+    }
+    var hh = pad(h), mm = pad(d.getMinutes());
+    setDigit(0, hh[0]); setDigit(1, hh[1]);
+    setDigit(2, mm[0]); setDigit(3, mm[1]);
+
+    var s = pad(d.getSeconds());
+    if (s !== lastSecs){ secsEl.textContent = s; lastSecs = s; }
+    if (suf !== lastSuf){ sufEl.textContent = suf; lastSuf = suf; }
+
+    var day = d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}).replace(/,/g,'');
+    if (day !== lastDate){ dateEl.textContent = day; lastDate = day; }
+
+    var prog = (d.getSeconds() + d.getMilliseconds()/1000) / 60;
+    fillEl.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
+
+    requestAnimationFrame(tick);
+  }
+
+  function toggleFormat(){
+    use24 = !use24;
+    fmtBtn.textContent = use24 ? '24H' : '12H';
+    if (use24){ sufEl.textContent = ''; lastSuf = ''; }
+  }
+
+  function toggleFull(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+
+  field.addEventListener('click', toggleFormat);
+  fmtBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleFormat(); });
+  fullBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleFull(); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key.toLowerCase();
+    if (k === 't'){ toggleFormat(); }
+    else if (k === 'f'){ e.preventDefault(); toggleFull(); }
+  });
+
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', function(){ setTimeout(layout, 120); });
+  document.addEventListener('fullscreenchange', function(){ setTimeout(layout, 80); });
+  // Archivo arrives after first paint; re-measure against the real face.
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ metrics = null; layout(); });
+  }
+
+  tick();
+})();
+</script>
+</body>
+</html>
