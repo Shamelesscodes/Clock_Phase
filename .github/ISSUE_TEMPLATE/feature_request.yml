@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a change to the Clock Phase app.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe when you would use this feature.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Clock Phase to do?
+    validations:
+      required: true

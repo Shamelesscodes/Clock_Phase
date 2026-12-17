@@ -15,6 +15,8 @@ Core clock features work offline. Live weather uses the internet. The app requir
 In the Clock Face Gallery, attach a ZIP containing your exported `.clock` file and add a screenshot.
 To try a community design, extract its `.clock` file and import it from the app's **Library**.
 
+See [Contributing](CONTRIBUTING.md) to propose changes to the app.
+
 ## Screenshots
 
 <img src="docs/screenshots/standby.png" alt="StandBy in landscape with the Obsidian face and calendar widget" width="680">
@@ -448,4 +450,8 @@ assets/faces/  the six built-in designs, as plain design.json
 
 ## 📄 License
 
-MIT.
+Clock Phase source code is licensed under the [GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`). Copyright © 2026 Shamelesscodes.
+
+Third-party assets and dependencies retain their own licenses. See the [bundled font notices](assets/fonts/OFL-NOTICES.txt) and [Flutter Material Icons attribution](assets/fonts/MATERIAL-ICONS-NOTICE.txt). The built-in Seven Segment and Bubble Segment face definitions carry their own MIT notices.
+
+The [v1.0.0 release](https://github.com/Shamelesscodes/Clock_Phase/releases/tag/v1.0.0) points to a source snapshot whose README declared MIT. The GPLv3 license applies to the current source. The earlier release and its tag preserve their original licensing information.

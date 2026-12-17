@@ -52,6 +52,9 @@ flutter:
 
   assets:
     - assets/faces/
+    - LICENSE
+    - assets/fonts/OFL-NOTICES.txt
+    - assets/fonts/MATERIAL-ICONS-NOTICE.txt
 
   fonts:
     # Clock digits. A mono face keeps digit width constant so the time does

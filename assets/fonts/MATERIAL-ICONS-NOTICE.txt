@@ -1,0 +1,9 @@
+Material Icons font from the Flutter SDK
+Copyright 2019 Google LLC. All Rights Reserved.
+
+The Flutter SDK distributes this font with a Creative Commons Attribution 4.0
+International license notice. The Flutter release build may subset the font
+to the icons the app uses.
+
+Source: https://github.com/google/material-design-icons
+License: https://creativecommons.org/licenses/by/4.0/
