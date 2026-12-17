@@ -3,11 +3,23 @@
 > **Ambient clock experience, visual clockface designer, and OLED-first nightstand display**
 
 Clock Phase is an open-source Android clock app built for a phone that sits on a nightstand with the
-screen on for hours. It has a StandBy-style ambient display, fourteen built-in faces, a
+screen on for hours. It has a StandBy-style ambient display, fifteen built-in faces, a
 drag-and-drop face designer, and a portable `.clock` package format. Built with **Flutter**,
 **Dart 3 sealed classes**, and **SQLite**.
 
 Core clock features work offline. Live weather uses the internet. The app requires no account.
+
+[Download the Android APK](https://github.com/Shamelesscodes/Clock_Phase/releases/latest) ·
+[Browse and share clock faces](https://github.com/Shamelesscodes/Clock_Phase/discussions/1)
+
+In the Clock Face Gallery, attach a ZIP containing your exported `.clock` file and add a screenshot.
+To try a community design, extract its `.clock` file and import it from the app's **Library**.
+
+## Screenshots
+
+<img src="docs/screenshots/standby.png" alt="StandBy in landscape with the Obsidian face and calendar widget" width="680">
+
+<img src="docs/screenshots/faces.png" alt="Clock Phase home screen and built-in clock faces" width="260"> <img src="docs/screenshots/designer.png" alt="Visual clock face designer editing the battery element" width="260">
 
 ---
 
